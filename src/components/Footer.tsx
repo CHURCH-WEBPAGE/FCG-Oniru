@@ -19,6 +19,8 @@ const groups = [
       ["Plan a Visit", "/visit"],
       ["Ministries", "/ministries"],
       ["Events", "/events"],
+      ["Prayer Request", "/prayer"],
+      ["Counselling", "/prayer#counselling"],
     ],
   },
   {

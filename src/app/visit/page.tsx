@@ -28,11 +28,11 @@ export default function Visit() {
 
       <section id="times" className="container-x scroll-mt-24 py-24 md:py-32">
         <SectionHeading eyebrow="Service Times" title="Join us this week" />
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-3">
           {site.services.map((s, i) => (
-            <Reveal key={s.day} delay={i * 0.1} className="border border-white/15 p-8 transition hover:border-gold md:p-12">
+            <Reveal key={s.day} delay={i * 0.1} className="border border-white/15 p-8 transition hover:border-gold lg:p-10">
               <p className="eyebrow text-gold">{s.day}</p>
-              <p className="display mt-4 text-7xl md:text-8xl">{s.time}</p>
+              <p className="display mt-4 text-6xl lg:text-7xl">{s.time}</p>
               <p className="mt-4 text-xl">{s.name}</p>
               <p className="mt-1 text-cream/60">{s.note}</p>
             </Reveal>

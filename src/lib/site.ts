@@ -20,6 +20,11 @@ export const site = {
   },
   email: "hello@foursquareoniru.org", // placeholder
   phone: "+234 000 000 0000", // placeholder
+  /**
+   * Church office WhatsApp number: digits only, with country code (e.g. "2348012345678").
+   * Prayer and counselling requests from the website are sent here.
+   */
+  whatsapp: "2340000000000", // placeholder
   youtube: {
     /**
      * Leave `handle` empty until the church has its own YouTube channel.
@@ -97,6 +102,17 @@ export const serviceSentence = site.services
   .join(", ")
   .replace(/, ([^,]*)$/, " & $1");
 
+/** Areas offered on the counselling request form (/prayer#counselling). */
+export const counsellingTopics = [
+  "Marriage & relationships",
+  "Family & parenting",
+  "Grief & loss",
+  "Faith & spiritual growth",
+  "Personal & emotional",
+  "Career & finances",
+  "Other",
+];
+
 export type NavItem = {
   label: string;
   href: string;
@@ -133,6 +149,14 @@ const allNav: NavItem[] = [
     ],
   },
   { label: "Events", href: "/events" },
+  {
+    label: "Prayer",
+    href: "/prayer",
+    children: [
+      { label: "Prayer Request", href: "/prayer" },
+      { label: "Counselling", href: "/prayer#counselling" },
+    ],
+  },
   {
     label: "Watch",
     href: "/watch",

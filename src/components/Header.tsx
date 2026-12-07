@@ -49,6 +49,9 @@ export function Header() {
               <a href={links.watch} target="_blank" rel="noreferrer" className="hover:text-gold">
                 {hasYouTube ? "Watch Online" : "Instagram"}
               </a>
+              <Link href="/prayer" className="hover:text-gold">
+                Prayer Request
+              </Link>
               <Link href="/visit" className="hover:text-gold">
                 Plan a Visit
               </Link>
@@ -62,7 +65,7 @@ export function Header() {
         <div className="container-x flex h-20 items-center justify-between">
           <Logo />
 
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-1 xl:flex">
             {nav.map((item) => (
               <div key={item.label} className="group relative">
                 <Link
@@ -100,7 +103,7 @@ export function Header() {
 
           <button
             onClick={() => setOpen(true)}
-            className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] lg:hidden"
+            className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] xl:hidden"
             aria-label="Open menu"
           >
             Menu <Menu className="size-6" />

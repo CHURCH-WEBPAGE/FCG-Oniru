@@ -174,10 +174,10 @@ export default async function Home() {
       {/* Grow */}
       <section className="container-x py-24 md:py-32">
         <SectionHeading eyebrow="Grow" title="Take your next step" />
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-3">
           <Reveal>
             <ImageCard
-              aspect="aspect-[16/11]"
+              aspect="aspect-[4/5]"
               title="Foundations Class"
               subtitle="New to Foursquare Lekki-Oniru? Discover what we believe, our story and how to become a member."
               image="/images/bible-table.jpg"
@@ -186,11 +186,20 @@ export default async function Home() {
           </Reveal>
           <Reveal delay={0.15}>
             <ImageCard
-              aspect="aspect-[16/11]"
+              aspect="aspect-[4/5]"
               title="Midweek Service"
               subtitle="Go deeper in the Word every Wednesday at 6PM, and join us again on Fridays at 6PM."
               image="/images/bible-study.jpg"
               href="/visit#times"
+            />
+          </Reveal>
+          <Reveal delay={0.3}>
+            <ImageCard
+              aspect="aspect-[4/5]"
+              title="Need Prayer?"
+              subtitle="Send us a prayer request or book a confidential session with one of our pastors."
+              image="/images/prayer-embrace.jpg"
+              href="/prayer"
             />
           </Reveal>
         </div>
