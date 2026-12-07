@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { site } from "@/lib/site";
+import { hasYouTube, links, site } from "@/lib/site";
 import { countdown, scheduleStatus } from "@/lib/schedule";
 import type { LiveApiResponse } from "@/app/api/live/route";
 
@@ -25,7 +25,7 @@ export type LiveState = {
 const fallback: LiveState = {
   ready: false,
   state: "offline",
-  joinUrl: site.youtube.liveUrl,
+  joinUrl: links.youtubeLive || links.watch,
   title: site.services[0].name,
   nextLabel: `${site.services[0].day} ${site.services[0].time}`,
   countdown: "",
@@ -52,6 +52,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
 
   // poll real YouTube status (if configured on the server)
   useEffect(() => {
+    if (!hasYouTube) return;
     let alive = true;
     const load = () =>
       fetch("/api/live")
@@ -70,15 +71,17 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
   if (now !== null) {
     const sched = scheduleStatus(now);
     const confirmed = api.status !== "unknown";
-    const state: LiveState["state"] =
-      api.status === "live" ? "live" : confirmed ? (sched.live ? "soon" : "offline") : sched.live ? "live" : "offline";
+    // No channel yet: never claim a service is streaming.
+    const state: LiveState["state"] = !hasYouTube
+      ? "offline"
+      : api.status === "live" ? "live" : confirmed ? (sched.live ? "soon" : "offline") : sched.live ? "live" : "offline";
 
     value = {
       ready: true,
       state,
       confirmed,
       videoId: api.status === "live" || api.status === "upcoming" ? api.videoId : undefined,
-      joinUrl: api.status === "live" && api.videoId ? `https://www.youtube.com/watch?v=${api.videoId}` : site.youtube.liveUrl,
+      joinUrl: api.status === "live" && api.videoId ? `https://www.youtube.com/watch?v=${api.videoId}` : links.youtubeLive || links.watch,
       title: api.status === "live" && api.title ? api.title : sched.service.name,
       nextLabel: `${sched.service.day} ${sched.service.time}`,
       countdown: countdown(sched.startsAt - now),

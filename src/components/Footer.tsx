@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { Socials } from "./Social";
 import { Newsletter } from "./Newsletter";
-import { site } from "@/lib/site";
+import { hasYouTube, links, site } from "@/lib/site";
 
 const groups = [
   {
@@ -24,9 +24,9 @@ const groups = [
   {
     title: "Media",
     links: [
-      ["Latest Messages", "/watch"],
-      ["YouTube", site.socials.youtube],
+      ...(hasYouTube ? [["Latest Messages", "/watch"], ["YouTube", links.youtube]] : []),
       ["Instagram", site.socials.instagram],
+      ...(site.socials.facebook ? [["Facebook", site.socials.facebook]] : []),
     ],
   },
   {
@@ -84,12 +84,12 @@ export function Footer() {
         </div>
         <div className="container-x overflow-hidden pb-6">
           <p className="display select-none whitespace-nowrap text-[17vw] leading-none text-white/[0.04]">
-            Wellspring
+            Lekki-Oniru
           </p>
         </div>
         <div className="border-t border-white/10">
           <div className="container-x flex flex-col gap-3 py-6 text-xs text-cream/50 md:flex-row md:justify-between">
-            <p>© 2026 {site.name}, {site.location}. Home of {site.sister}.</p>
+            <p>© 2026 {site.name}. Part of the {site.denomination} family.</p>
             <div className="flex gap-6">
               <Link href="/visit#location">Contact Us</Link>
               <span>Privacy Policy</span>

@@ -5,13 +5,12 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LiveProvider } from "@/components/live/LiveProvider";
-import { site } from "@/lib/site";
+import { serviceSentence, site } from "@/lib/site";
 
 const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
-const description =
-  "A Spirit-filled church family in Oniru, Victoria Island, Lagos. Home of Wellspring by Foursquare. Join us Sundays 10AM & Tuesdays 6PM, onsite and online.";
+const description = `${site.name}: a Spirit-filled ${site.denomination} family in Oniru, Victoria Island, Lagos. Join us ${serviceSentence} at ${site.address.line1}, ${site.address.line2}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { Reveal } from "@/components/motion";
 import { PageHero, Placeholder, SectionHeading } from "@/components/ui";
-import { fourfold, pastors, site } from "@/lib/site";
+import { fourfold, pastors, serviceSentence, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta("About", "Our story, what we believe (the Foursquare Gospel: Jesus our Saviour, Baptiser, Healer and Coming King) and our pastors.", "/about");
 
@@ -20,20 +20,20 @@ export default function About() {
       <PageHero
         eyebrow="About Us"
         title="Christ-centred. Spirit-filled. Family."
-        intro={`${site.name}, ${site.location} is a local expression of the worldwide Foursquare Church: a family of believers in Lagos, and home of ${site.sister}.`}
+        intro={`${site.name} is a local expression of the worldwide ${site.denomination}: a family of believers in ${site.location}, Lagos.`}
         image="/images/congregation.jpg"
       />
 
       <section className="container-x grid gap-12 py-24 md:py-32 lg:grid-cols-2">
-        <SectionHeading eyebrow="Our Story" title="Planted to be a wellspring" />
+        <SectionHeading eyebrow="Our Story" title="Planted in the heart of Oniru" />
         <Reveal className="space-y-6 text-lg leading-relaxed text-cream/75">
           <p>
-            Like a spring in a busy city, our desire is to be a place where people find the life that only Jesus gives:
+            In the middle of a busy city, our desire is to be a place where people find the life that only Jesus gives:
             refreshment for the weary, hope for the searching, and purpose for every generation.
           </p>
           <p>
-            Gathering at Oniru Road, Victoria Island, we worship every Sunday and Tuesday, onsite and online, with people
-            from across Lekki, VI, Ikoyi and beyond.
+            Gathering at {site.address.line1}, {site.address.line2}, we worship together on {serviceSentence}, with
+            people from across Lekki, VI, Ikoyi and beyond.
           </p>
           <p className="text-sm text-cream/50">
             <Placeholder>Church history to be provided</Placeholder>

@@ -6,10 +6,10 @@ import { Reveal } from "@/components/motion";
 import { PageHero, Placeholder, SectionHeading } from "@/components/ui";
 import { YouTubeButton } from "@/components/YouTubeButton";
 import { LivePanel } from "@/components/live/LiveUI";
-import { messages, site } from "@/lib/site";
+import { links, messages, serviceSentence } from "@/lib/site";
 import { formatDate, getLatestVideos } from "@/lib/youtube";
 
-export const metadata: Metadata = pageMeta("Watch Online", "Watch live every Sunday 10AM and Tuesday 6PM (WAT) and catch up on the latest messages on YouTube.", "/watch");
+export const metadata: Metadata = pageMeta("Watch Online", `Join us ${serviceSentence} (WAT) and catch up on the latest messages.`, "/watch");
 
 export default async function Watch() {
   const videos = await getLatestVideos();
@@ -20,7 +20,7 @@ export default async function Watch() {
       <PageHero
         eyebrow="Watch Online"
         title="Church wherever you are"
-        intro="Join us live on YouTube every Sunday at 10AM and Tuesday at 6PM, or catch up on recent messages."
+        intro={`Join us ${serviceSentence}, or catch up on recent messages.`}
         image="/images/worship-stage.jpg"
       />
 
@@ -63,7 +63,7 @@ export default async function Watch() {
               ))
             : messages.map((m, i) => (
                 <Reveal key={m.title} delay={i * 0.1}>
-                  <a href={site.youtube.url} target="_blank" rel="noreferrer" className="group block">
+                  <a href={links.watch} target="_blank" rel="noreferrer" className="group block">
                     <div className="relative aspect-video overflow-hidden">
                       <Image src={m.image} alt="" fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
                       <div className="absolute inset-0 grid place-items-center bg-ink/30 opacity-0 transition group-hover:opacity-100">

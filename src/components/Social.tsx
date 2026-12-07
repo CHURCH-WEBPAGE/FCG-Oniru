@@ -12,10 +12,18 @@ const icons = {
   ),
 };
 
+export function InstagramIcon({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`fill-current ${className}`} aria-hidden>
+      {icons.instagram}
+    </svg>
+  );
+}
+
 export function Socials({ className = "" }: { className?: string }) {
   return (
     <div className={`flex gap-3 ${className}`}>
-      {(Object.keys(icons) as (keyof typeof icons)[]).map((k) => (
+      {(Object.keys(icons) as (keyof typeof icons)[]).filter((k) => site.socials[k]).map((k) => (
         <a
           key={k}
           href={site.socials[k]}

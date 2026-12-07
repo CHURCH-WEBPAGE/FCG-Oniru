@@ -1,9 +1,10 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { serviceSentence, site } from "@/lib/site";
 
 /** Link-preview image shown on WhatsApp, Instagram DMs, iMessage, X, Facebook, etc. */
-export const alt = "Foursquare Gospel Church Oniru: A Wellspring of Life. Sundays 10AM, Tuesdays 6PM";
+export const alt = `${site.name}: ${site.tagline}. ${serviceSentence}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -34,16 +35,19 @@ export default async function Image() {
           }}
         />
         <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "56px 64px", width: "100%" }}>
-          <img src={logo} alt="" width={342} height={100} />
+          <img src={logo} alt="" width={446} height={80} />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontFamily: "Anton", fontSize: 118, lineHeight: 0.95, color: "#f4efe6", textTransform: "uppercase", display: "flex", flexDirection: "column" }}>
-              <span>A Wellspring</span>
-              <span>of Life</span>
+              <span>Come As</span>
+              <span>You Are</span>
             </div>
             <div style={{ marginTop: 28, display: "flex", gap: 20, alignItems: "center", fontSize: 28, color: "#f4efe6" }}>
-              <span style={{ background: "#e2a72e", color: "#0b0b0c", padding: "8px 18px", fontWeight: 700 }}>SUN 10AM</span>
-              <span style={{ background: "#e2a72e", color: "#0b0b0c", padding: "8px 18px", fontWeight: 700 }}>TUE 6PM</span>
-              <span style={{ opacity: 0.85 }}>Onsite &amp; Online · Oniru, Victoria Island, Lagos</span>
+              {site.services.map((s) => (
+                <span key={s.day} style={{ background: "#e2a72e", color: "#0b0b0c", padding: "8px 18px", fontWeight: 700 }}>
+                  {`${s.day.slice(0, 3)} ${s.time.replace(":00", "").replace(" ", "")}`.toUpperCase()}
+                </span>
+              ))}
+              <span style={{ opacity: 0.85 }}>Oniru, Victoria Island, Lagos</span>
             </div>
           </div>
         </div>
