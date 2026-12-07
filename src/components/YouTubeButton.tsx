@@ -1,4 +1,5 @@
-import { site } from "@/lib/site";
+import { hasYouTube, links, site } from "@/lib/site";
+import { InstagramIcon } from "./Social";
 
 export function YouTubeIcon({ className = "size-4" }: { className?: string }) {
   return (
@@ -9,12 +10,22 @@ export function YouTubeIcon({ className = "size-4" }: { className?: string }) {
 }
 
 const targets = {
-  subscribe: { href: site.youtube.subscribeUrl, label: "Subscribe on YouTube" },
-  channel: { href: site.youtube.url, label: "Watch on YouTube" },
-  live: { href: site.youtube.liveUrl, label: "Watch Live" },
+  subscribe: { href: links.youtubeSubscribe, label: "Subscribe on YouTube" },
+  channel: { href: links.youtube, label: "Watch on YouTube" },
+  live: { href: links.youtubeLive, label: "Watch Live" },
 };
 
-/** Red YouTube call-to-action button. */
+/** Instagram call-to-action, used in place of YouTube while the church has no channel. */
+export function InstagramButton({ label = "Follow on Instagram", className = "" }: { label?: string; className?: string }) {
+  return (
+    <a href={site.socials.instagram} target="_blank" rel="noreferrer" className={`btn btn-light ${className}`}>
+      <InstagramIcon className="size-4" />
+      {label}
+    </a>
+  );
+}
+
+/** Red YouTube call-to-action button (falls back to Instagram when there is no channel). */
 export function YouTubeButton({
   to = "channel",
   label,
@@ -24,6 +35,7 @@ export function YouTubeButton({
   label?: string;
   className?: string;
 }) {
+  if (!hasYouTube) return <InstagramButton className={className} />;
   const t = targets[to];
   return (
     <a

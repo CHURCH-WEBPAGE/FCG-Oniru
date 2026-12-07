@@ -5,15 +5,15 @@ import { Hero } from "@/components/Hero";
 import { FourfoldCarousel } from "@/components/FourfoldCarousel";
 import { Reveal, WordsReveal } from "@/components/motion";
 import { ImageCard, SectionHeading } from "@/components/ui";
-import { events, messages, ministries, site } from "@/lib/site";
+import { events, hasYouTube, links, messages, ministries, site } from "@/lib/site";
 import { formatDate, getLatestVideos } from "@/lib/youtube";
 import { YouTubeButton } from "@/components/YouTubeButton";
 
 export default async function Home() {
   const [video] = await getLatestVideos();
   const latest = video
-    ? { title: video.title, image: video.thumbnail, href: video.url, meta: formatDate(video.published), sub: "Foursquare Oniru · YouTube" }
-    : { title: messages[0].title, image: messages[0].image, href: site.youtube.url, meta: `Series · ${messages[0].series}`, sub: messages[0].speaker };
+    ? { title: video.title, image: video.thumbnail, href: video.url, meta: formatDate(video.published), sub: `${site.shortName} · YouTube` }
+    : { title: messages[0].title, image: messages[0].image, href: links.youtube, meta: `Series · ${messages[0].series}`, sub: messages[0].speaker };
   const [featured, ...more] = events;
 
   return (
@@ -42,24 +42,24 @@ export default async function Home() {
         <Reveal className="relative aspect-[4/5] overflow-hidden">
           <Image src="/images/congregation.jpg" alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           <div className="absolute bottom-0 left-0 bg-gold px-6 py-5 text-ink">
-            <p className="display text-4xl">Home of</p>
-            <p className="eyebrow">{site.sister}</p>
+            <p className="display text-4xl">Lekki-Oniru</p>
+            <p className="eyebrow">{site.denomination}</p>
           </div>
         </Reveal>
         <div>
           <SectionHeading eyebrow="About Us" title="A Spirit-filled family in the heart of Lagos" />
           <Reveal delay={0.1}>
             <p className="max-w-xl text-lg leading-relaxed text-cream/75">
-              {site.name}, {site.location} is part of the global Foursquare family: a Christ-centred, Bible-believing
+              {site.name} is part of the global Foursquare family: a Christ-centred, Bible-believing
               and Spirit-empowered church. Whether you have walked with Jesus for decades or are just curious, there is a
               place for you here. Come as you are, encounter God, find community and discover your purpose.
             </p>
           </Reveal>
-          <Reveal delay={0.2} className="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-white/10 pt-8">
+          <Reveal delay={0.2} className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-8">
             {site.services.map((s) => (
               <div key={s.day}>
                 <p className="eyebrow text-gold">{s.day}</p>
-                <p className="display mt-2 text-4xl">{s.time}</p>
+                <p className="display mt-2 text-3xl md:text-4xl">{s.time}</p>
                 <p className="mt-1 text-sm text-cream/60">{s.name}</p>
               </div>
             ))}
@@ -72,7 +72,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Latest message */}
+      {/* Latest message (only once the church has a YouTube channel) */}
+      {hasYouTube && (
       <section className="bg-coal py-24 md:py-32">
         <div className="container-x">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -111,13 +112,14 @@ export default async function Home() {
                 <div className="mt-4 flex flex-wrap gap-4 text-xs font-bold uppercase tracking-[0.2em] text-cream/70">
                   <span>YouTube</span>
                   <span>·</span>
-                  <span>Sundays Live at 10AM</span>
+                  <span>{site.services[0].day}s Live at {site.services[0].time}</span>
                 </div>
               </div>
             </a>
           </Reveal>
         </div>
       </section>
+      )}
 
       {/* Ministries */}
       <section className="container-x py-24 md:py-32">
@@ -177,7 +179,7 @@ export default async function Home() {
             <ImageCard
               aspect="aspect-[16/11]"
               title="Foundations Class"
-              subtitle="New to Foursquare Oniru? Discover what we believe, our story and how to become a member."
+              subtitle="New to Foursquare Lekki-Oniru? Discover what we believe, our story and how to become a member."
               image="/images/bible-table.jpg"
               href="/visit"
             />
@@ -185,8 +187,8 @@ export default async function Home() {
           <Reveal delay={0.15}>
             <ImageCard
               aspect="aspect-[16/11]"
-              title="Tuesday Bible Study"
-              subtitle="Go deeper in the Word every Tuesday at 6PM, onsite at Oniru and online."
+              title="Midweek Service"
+              subtitle="Go deeper in the Word every Wednesday at 6PM, and join us again on Fridays at 6PM."
               image="/images/bible-study.jpg"
               href="/visit#times"
             />

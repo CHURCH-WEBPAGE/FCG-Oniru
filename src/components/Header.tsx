@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, Minus, Plus, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { nav, site } from "@/lib/site";
+import { hasYouTube, links, nav } from "@/lib/site";
 import { HeaderLiveButton, LiveBar, NextLiveText, WatchLiveButton } from "./live/LiveUI";
 
 export function Header() {
@@ -46,8 +46,8 @@ export function Header() {
           <div className="container-x flex h-10 items-center justify-between text-[0.68rem] font-semibold uppercase tracking-[0.25em] text-cream/70">
             <NextLiveText />
             <div className="flex gap-6">
-              <a href={site.socials.youtube} target="_blank" rel="noreferrer" className="hover:text-gold">
-                Watch Online
+              <a href={links.watch} target="_blank" rel="noreferrer" className="hover:text-gold">
+                {hasYouTube ? "Watch Online" : "Instagram"}
               </a>
               <Link href="/visit" className="hover:text-gold">
                 Plan a Visit
@@ -77,7 +77,7 @@ export function Header() {
                 {item.children && (
                   <div className="invisible absolute left-0 top-full min-w-60 translate-y-2 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                     <div className="border-t-2 border-gold bg-ink/95 py-3 shadow-2xl backdrop-blur">
-                      {item.children.map((c) => (
+                      {item.children.filter((c) => c.href).map((c) => (
                         <Link
                           key={c.label}
                           href={c.href}
@@ -160,7 +160,7 @@ export function Header() {
                         className="overflow-hidden"
                       >
                         <div className="flex flex-col gap-3 pb-5">
-                          {item.children.map((c) => (
+                          {item.children.filter((c) => c.href).map((c) => (
                             <Link
                               key={c.label}
                               href={c.href}

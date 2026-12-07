@@ -3,8 +3,9 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Bell, Play } from "lucide-react";
 import { useLive } from "./LiveProvider";
-import { YouTubeIcon } from "../YouTubeButton";
-import { site } from "@/lib/site";
+import { InstagramButton, YouTubeIcon } from "../YouTubeButton";
+import { InstagramIcon } from "../Social";
+import { hasYouTube, links, serviceSentence, serviceSummary, site } from "@/lib/site";
 
 export function LiveDot({ className = "size-2.5" }: { className?: string }) {
   return (
@@ -48,8 +49,7 @@ export function LiveBar() {
 /** Utility-row text: "Next live stream: Sunday 10:00 AM · in 2d 4h" */
 export function NextLiveText() {
   const live = useLive();
-  if (!live.ready || live.state !== "offline")
-    return <span>Sundays 10:00 AM · Tuesdays 6:00 PM · Onsite &amp; Online</span>;
+  if (!hasYouTube || !live.ready || live.state !== "offline") return <span>{serviceSummary}</span>;
   return (
     <span>
       Next live stream: <span className="text-cream">{live.nextLabel}</span> · in {live.countdown}
@@ -61,9 +61,21 @@ export function NextLiveText() {
 export function HeaderLiveButton() {
   const live = useLive();
   const on = live.ready && live.state === "live";
+  if (!hasYouTube)
+    return (
+      <a
+        href={site.socials.instagram}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Instagram"
+        className="ml-3 grid size-11 place-items-center rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white transition hover:scale-105"
+      >
+        <InstagramIcon className="size-5" />
+      </a>
+    );
   return (
     <a
-      href={on ? live.joinUrl : site.youtube.url}
+      href={on ? live.joinUrl : links.youtube}
       target="_blank"
       rel="noreferrer"
       aria-label={on ? "Watch live on YouTube" : "YouTube"}
@@ -91,8 +103,9 @@ export function WatchLiveButton({ className = "" }: { className?: string }) {
       </a>
     );
   return (
-    <a href={site.youtube.url} target="_blank" rel="noreferrer" className={`btn btn-light ${className}`}>
-      <Play className="size-4 fill-current" /> Watch Online
+    <a href={links.watch} target="_blank" rel="noreferrer" className={`btn btn-light ${className}`}>
+      {hasYouTube ? <Play className="size-4 fill-current" /> : <InstagramIcon className="size-4" />}
+      {hasYouTube ? "Watch Online" : "Follow Us"}
     </a>
   );
 }
@@ -147,21 +160,25 @@ export function LivePanel() {
         ) : (
           <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="eyebrow text-gold">Next live stream</p>
+              <p className="eyebrow text-gold">{hasYouTube ? "Next live stream" : "Next service"}</p>
               <p className="display mt-3 text-5xl md:text-6xl">{live.nextLabel}</p>
               <p className="mt-2 text-cream/60">
                 {live.ready ? <>Starts in <span className="font-semibold text-cream">{live.countdown}</span> · </> : null}
-                Live every Sunday 10AM &amp; Tuesday 6PM (WAT)
+                {hasYouTube ? "Live every " : ""}{serviceSentence} (WAT)
               </p>
             </div>
+            {!hasYouTube ? (
+              <InstagramButton />
+            ) : (
             <div className="flex flex-wrap gap-3">
-              <a href={site.youtube.subscribeUrl} target="_blank" rel="noreferrer" className="btn border-[#ff0033] bg-[#ff0033] text-white hover:bg-white hover:text-[#ff0033]">
+              <a href={links.youtubeSubscribe} target="_blank" rel="noreferrer" className="btn border-[#ff0033] bg-[#ff0033] text-white hover:bg-white hover:text-[#ff0033]">
                 <Bell className="size-4" /> Subscribe for Alerts
               </a>
-              <a href={site.youtube.liveUrl} target="_blank" rel="noreferrer" className="btn btn-light">
+              <a href={links.youtubeLive} target="_blank" rel="noreferrer" className="btn btn-light">
                 <YouTubeIcon className="size-4" /> Live Page
               </a>
             </div>
+            )}
           </div>
         )}
       </div>

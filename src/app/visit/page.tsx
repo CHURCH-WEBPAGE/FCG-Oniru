@@ -4,16 +4,16 @@ import { pageMeta } from "@/lib/seo";
 import { Car, Clock, Coffee, Baby, MapPin, Mail, Phone } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { PageHero, Placeholder, SectionHeading } from "@/components/ui";
-import { site } from "@/lib/site";
-import { YouTubeButton } from "@/components/YouTubeButton";
+import { hasYouTube, site } from "@/lib/site";
+import { InstagramButton, YouTubeButton } from "@/components/YouTubeButton";
 
-export const metadata: Metadata = pageMeta("Plan a Visit", "Service times, directions and what to expect at Foursquare Gospel Church Oniru, Oniru Road, Victoria Island, Lagos.", "/visit");
+export const metadata: Metadata = pageMeta("Plan a Visit", "Service times, directions and what to expect at Foursquare Lekki-Oniru Church, 2nd Floor, Feebees Supermarket, Chief Yesufu Abiodun Way, Oniru, Victoria Island, Lagos.", "/visit");
 
 const expect = [
   { icon: Clock, title: "About 2 hours", body: "Passionate worship, a practical Bible message and prayer." },
   { icon: Baby, title: "Kids are welcome", body: "Safe, age-appropriate children's church during the Sunday service." },
   { icon: Coffee, title: "Come as you are", body: "No dress code. Our welcome team will help you find a seat." },
-  { icon: Car, title: "Easy to find", body: "We gather at Oniru Road, Victoria Island. Parking is available nearby." },
+  { icon: Car, title: "Easy to find", body: "We meet on the 2nd floor of Feebees Supermarket, Chief Yesufu Abiodun Way, Oniru. Parking is available nearby." },
 ];
 
 export default function Visit() {
@@ -92,10 +92,18 @@ export default function Visit() {
         <Image src="/images/love-neighbour.jpg" alt="" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-ink/70" />
         <div className="container-x relative py-32 text-center">
-          <h2 className="display mx-auto max-w-4xl text-5xl md:text-7xl">Can&apos;t make it in person? Join us online.</h2>
+          <h2 className="display mx-auto max-w-4xl text-5xl md:text-7xl">
+            {hasYouTube ? <>Can&apos;t make it in person? Join us online.</> : <>Stay connected through the week.</>}
+          </h2>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <YouTubeButton to="live" />
-            <YouTubeButton to="subscribe" label="Subscribe" className="!bg-transparent !border-white" />
+            {hasYouTube ? (
+              <>
+                <YouTubeButton to="live" />
+                <YouTubeButton to="subscribe" label="Subscribe" className="!bg-transparent !border-white" />
+              </>
+            ) : (
+              <InstagramButton />
+            )}
           </div>
         </div>
       </section>

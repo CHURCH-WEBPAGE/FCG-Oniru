@@ -7,23 +7,27 @@
  */
 
 export const site = {
-  name: "Foursquare Gospel Church",
-  shortName: "Foursquare Oniru",
-  location: "Oniru",
-  tagline: "A wellspring of life in the heart of Lagos",
-  sister: "Wellspring by Foursquare",
+  name: "Foursquare Lekki-Oniru Church",
+  shortName: "FGC Lekki-Oniru",
+  denomination: "Foursquare Gospel Church",
+  location: "Oniru, Victoria Island",
+  tagline: "Come as you are", // placeholder: swap for the church's official tagline
   address: {
-    line1: "Feebees Supermarket, Oniru Road",
-    line2: "Victoria Island, Lagos",
+    line1: "2nd Floor, Feebees Supermarket",
+    line2: "Chief Yesufu Abiodun Way, Oniru, Victoria Island, Lagos",
     mapsUrl: "https://maps.app.goo.gl/t5dDJVBNFDHSUMdR9",
-    embedQuery: "Feebees Supermarket Oniru Road Victoria Island Lagos",
+    embedQuery: "Feebees Supermarket, Chief Yesufu Abiodun Way, Oniru, Victoria Island, Lagos",
   },
   email: "hello@foursquareoniru.org", // placeholder
   phone: "+234 000 000 0000", // placeholder
   youtube: {
-    url: "https://www.youtube.com/@wellspringoniru",
-    subscribeUrl: "https://www.youtube.com/@wellspringoniru?sub_confirmation=1",
-    liveUrl: "https://www.youtube.com/@wellspringoniru/live",
+    /**
+     * Leave `handle` empty until the church has its own YouTube channel.
+     * While it is empty, every YouTube / live-stream button is hidden and
+     * "watch" links point to Instagram instead. Set it (e.g. "@fgclekkioniru")
+     * to switch all of that back on.
+     */
+    handle: "",
     /**
      * Paste the channel ID (starts with "UC…") to auto-load the latest
      * sermons from YouTube. Find it at: YouTube → channel → About →
@@ -32,32 +36,66 @@ export const site = {
     channelId: "",
   },
   socials: {
-    instagram: "https://www.instagram.com/wellspringbyfoursquare/",
-    youtube: "https://www.youtube.com/@wellspringoniru",
-    facebook: "https://web.facebook.com/Wellspringbyfoursquare",
+    instagram: "https://www.instagram.com/fgclekkioniru/",
+    youtube: "",
+    facebook: "",
   },
   services: [
     {
       day: "Sunday",
-      time: "10:00 AM",
-      name: "Sunday Celebration Service",
-      note: "Onsite & Online",
+      time: "8:00 AM",
+      name: "Sunday Service",
+      note: "Onsite",
       // Used for the "LIVE NOW" indicator (Lagos time). weekday: 0 = Sunday … 6 = Saturday
       weekday: 0,
-      start: "10:00",
+      start: "08:00",
       durationMins: 150,
     },
     {
-      day: "Tuesday",
+      day: "Wednesday",
       time: "6:00 PM",
-      name: "Midweek Service & Bible Study",
-      note: "Onsite & Online",
-      weekday: 2,
+      name: "Midweek Service",
+      note: "Onsite",
+      weekday: 3,
+      start: "18:00",
+      durationMins: 120,
+    },
+    {
+      day: "Friday",
+      time: "6:00 PM",
+      name: "Friday Service",
+      note: "Onsite",
+      weekday: 5,
       start: "18:00",
       durationMins: 120,
     },
   ],
 };
+
+const yt = site.youtube.handle ? `https://www.youtube.com/${site.youtube.handle}` : "";
+
+/** True once the church has a YouTube channel (site.youtube.handle is set). */
+export const hasYouTube = yt !== "";
+
+export const links = {
+  youtube: yt,
+  youtubeSubscribe: yt && `${yt}?sub_confirmation=1`,
+  youtubeLive: yt && `${yt}/live`,
+  /** Where "Watch / Follow" buttons go: YouTube when there is a channel, otherwise Instagram. */
+  watch: yt || site.socials.instagram,
+};
+
+/** Short form of the times, for buttons and chips. "8:00 AM" -> "8AM". */
+const short = (t: string) => t.replace(":00", "").replace(" ", "");
+
+/** e.g. "Sundays 8:00 AM · Wednesdays 6:00 PM · Fridays 6:00 PM" */
+export const serviceSummary = site.services.map((s) => `${s.day}s ${s.time}`).join(" · ");
+
+/** e.g. "Sundays 8AM, Wednesdays 6PM & Fridays 6PM" */
+export const serviceSentence = site.services
+  .map((s) => `${s.day}s ${short(s.time)}`)
+  .join(", ")
+  .replace(/, ([^,]*)$/, " & $1");
 
 export type NavItem = {
   label: string;
@@ -65,7 +103,7 @@ export type NavItem = {
   children?: { label: string; href: string; external?: boolean }[];
 };
 
-export const nav: NavItem[] = [
+const allNav: NavItem[] = [
   {
     label: "About",
     href: "/about",
@@ -100,12 +138,15 @@ export const nav: NavItem[] = [
     href: "/watch",
     children: [
       { label: "Latest Messages", href: "/watch" },
-      { label: "Watch Live", href: site.youtube.liveUrl, external: true },
-      { label: "Subscribe on YouTube", href: site.youtube.subscribeUrl, external: true },
+      { label: "Watch Live", href: links.youtubeLive, external: true },
+      { label: "Subscribe on YouTube", href: links.youtubeSubscribe, external: true },
     ],
   },
   { label: "Give", href: "/give" },
 ];
+
+/** The Watch menu only appears once there is a YouTube channel to watch. */
+export const nav = allNav.filter((item) => hasYouTube || item.href !== "/watch");
 
 /** The Foursquare Gospel — replaces the "four mandates" carousel. */
 export const fourfold = [
@@ -149,7 +190,7 @@ export const pastors = [
   },
   {
     name: "Associate Pastor",
-    role: "Pastor, Wellspring by Foursquare",
+    role: "Pastor",
     bio: "Name, photo and bio to be provided by the church office.",
     image: "/images/small-group.jpg",
     placeholder: true,
@@ -195,7 +236,7 @@ export const events = [
     title: "Carols by Candlelight",
     date: "Sunday, December 20, 2026",
     time: "5:00 PM",
-    place: "Main Auditorium, Oniru",
+    place: "Church Auditorium, Oniru",
     blurb: "An evening of carols, scripture and celebration for the whole family. Invite a friend.",
     image: "/images/worship-lights.jpg",
     placeholder: true,
@@ -204,7 +245,7 @@ export const events = [
     title: "Crossover Night 2027",
     date: "Thursday, December 31, 2026",
     time: "10:00 PM",
-    place: "Main Auditorium, Oniru",
+    place: "Church Auditorium, Oniru",
     blurb: "Worship, prayer and thanksgiving as we cross into the new year together.",
     image: "/images/crowd-joy.jpg",
     placeholder: true,
@@ -212,8 +253,8 @@ export const events = [
   {
     title: "21 Days of Prayer & Fasting",
     date: "January 4 – 24, 2027",
-    time: "Daily · 6:00 AM (Online)",
-    place: "Onsite & Online",
+    time: "Daily · 6:00 AM",
+    place: "Onsite, Oniru",
     blurb: "Start the year seeking God together, with daily devotionals and prayer gatherings.",
     image: "/images/bible-open.jpg",
     placeholder: true,
@@ -224,7 +265,7 @@ export const messages = [
   {
     title: "Rivers of Living Water",
     speaker: "Senior Pastor",
-    series: "Wellspring",
+    series: "Sunday Service",
     image: "/images/hero-worship.jpg",
   },
   {

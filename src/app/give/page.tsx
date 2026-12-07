@@ -5,6 +5,7 @@ import { Building2, CreditCard, Landmark } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { Faq } from "@/components/Faq";
 import { Placeholder, SectionHeading } from "@/components/ui";
+import { serviceSentence } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta("Give", "Give online, by bank transfer or in person, and support worship, discipleship and outreach in Lagos.", "/give");
 
@@ -24,7 +25,7 @@ const ways = [
   {
     icon: Building2,
     title: "In Person",
-    body: "Give during any of our services on Sunday at 10AM or Tuesday at 6PM.",
+    body: `Give during any of our services: ${serviceSentence}.`,
     cta: "Service Times",
   },
 ];

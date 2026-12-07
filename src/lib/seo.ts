@@ -12,14 +12,14 @@ export const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
-export const siteTitle = `${site.name} ${site.location}`;
+export const siteTitle = site.name;
 
 /** The generated share card (src/app/opengraph-image.tsx). */
 const shareImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Foursquare Gospel Church Oniru: A Wellspring of Life",
+  alt: `${site.name}: ${site.tagline}`,
 };
 
 /** Per-page title, description and share-card metadata (WhatsApp, IG DMs, X, Facebook, iMessage). */

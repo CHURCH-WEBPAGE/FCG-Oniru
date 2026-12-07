@@ -39,8 +39,8 @@ export function Hero() {
         >
           {site.name} · {site.location}
         </motion.p>
-        <h1 className="display text-[18vw] md:text-[11vw] lg:text-[9.5rem]">
-          {["A Wellspring", "of Life"].map((line, i) => (
+        <h1 className="display text-[12.5vw] leading-[1.08] md:text-[9vw] lg:text-[7.5rem]">
+          {["Welcome to the", "Lekki-Oniru", "Church"].map((line, i) => (
             <span key={line} className="block overflow-hidden">
               <motion.span
                 className="block"
